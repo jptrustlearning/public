@@ -69,38 +69,36 @@
   .nx-hero .nx-acts{align-items:flex-start}
 }
 
-/* ② สแกนสัปดาห์นี้ */
-.nx-card{margin:40px auto 0;max-width:520px;text-align:left;background:#FFFEF8;border:1px solid var(--gold-border);border-radius:22px;
-  box-shadow:0 22px 50px rgba(58,21,32,.10);overflow:hidden}
-.nx-card-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 20px 12px;border-bottom:1px solid rgba(61,50,40,.08)}
-.nx-card-hd b{font-weight:600;font-size:15px;color:#2a1418}
-.nx-card-hd span{font-size:12.5px;color:var(--ink-muted);white-space:nowrap}
-.nx-cols,.nx-row{display:grid;grid-template-columns:22px minmax(0,1fr) 62px 62px;align-items:center;column-gap:8px;padding:0 16px}
-@media(min-width:480px){.nx-cols,.nx-row{grid-template-columns:28px minmax(0,1fr) 76px 76px;column-gap:10px;padding:0 20px}}
-.nx-cols{padding-top:10px;padding-bottom:6px;font-size:12px;color:var(--ink-muted)}
-.nx-cols span:nth-child(n+3){text-align:right}
-.nx-rows{list-style:none;margin:0;padding:0 0 8px}
-.nx-row{min-height:62px;border-top:1px solid rgba(61,50,40,.06)}
-.nx-rk{font-family:'DM Serif Display',serif;font-size:18px;color:var(--gold-deep)}
-.nx-stk{display:flex;align-items:center;gap:11px;min-width:0}
-.nx-logo{flex:none;width:36px;height:36px;border-radius:50%;background:#F5EFE0;border:1px solid rgba(61,50,40,.08);display:grid;place-items:center;overflow:hidden;
-  font-family:'Cinzel',serif;font-weight:700;font-size:14px;color:var(--maroon)}
-.nx-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
-.nx-nm{display:flex;flex-direction:column;min-width:0;line-height:1.3}
-.nx-nm b{font-family:'Cinzel',serif;font-weight:700;font-size:15px;color:#2a1418;letter-spacing:.5px}
-.nx-nm small{font-size:12.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nx-pct{text-align:right;font-family:'DM Serif Display',serif;font-size:16px;color:#2E7D4F}
-.nx-pct.dn{color:#A83232}
-.nx-lockzone{position:relative}
-.nx-row.lk .nx-sk{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,rgba(61,50,40,.11),rgba(61,50,40,.05))}
-.nx-row.lk .nx-sk.s2{height:7px;margin-top:7px;opacity:.7}
-.nx-row.lk .nx-sk.n{margin-left:auto;width:44px}
-.nx-row.lk .nx-logo svg{width:16px;height:16px;fill:none;stroke:var(--gold-dark);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nx-row.lk .nx-rk{opacity:.45}
-.nx-lockpill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;
-  padding:11px 20px;border-radius:999px;background:#2d1018;color:#F4E4BA;font-size:14.5px;font-weight:500;white-space:nowrap;
-  box-shadow:0 12px 30px rgba(26,10,14,.28),0 0 0 1px rgba(212,175,55,.5);text-decoration:none}
-.nx-lockpill svg{width:17px;height:17px;fill:none;stroke:#D4AF37;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* ② สแกนสัปดาห์นี้ — ตารางเรียบแบบ Trading Economics (A361.3 · จูน "ส่วนนี้ดูไม่สวย ทำแบบภาพที่2 ได้มั่ย")
+   แถวเตี้ย · สลับสีพื้น · ตัวเลขชิดขวา · ▲▼ ที่คอลัมน์ 1 เดือน · ไม่มีโลโก้ · อันดับล็อกเป็นแถวข้อความธรรมดา */
+.nx-tb{margin:40px auto 0;max-width:560px;text-align:left;background:#FFFEF8;border:1px solid rgba(61,50,40,.12);border-radius:14px;overflow:hidden;
+  box-shadow:0 14px 36px rgba(58,21,32,.07)}
+.nx-tb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 14px 14px}
+.nx-tb-hd b{font-weight:600;font-size:16px;color:#2a1418;position:relative;padding-bottom:10px}
+.nx-tb-hd b::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:2.5px;background:#2a1418}
+.nx-tb-hd span{font-size:12.5px;color:var(--ink-muted);white-space:nowrap}
+.nx-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.nx-tbl th,.nx-tbl td{height:48px;padding:0 6px;border-top:1px solid rgba(61,50,40,.09);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-tbl th{height:44px;background:#F3ECDD;font-size:13.5px;font-weight:500;color:#5A3D20;text-align:left}
+.nx-tbl th:first-child,.nx-tbl td:first-child{padding-left:14px}
+.nx-tbl th:last-child,.nx-tbl td:last-child{padding-right:14px}
+.nx-tbl col.c-r{width:44px}.nx-tbl col.c-n{width:60px}.nx-tbl col.c-m{width:72px}.nx-tbl col.c-l{width:70px}
+.nx-tbl tbody tr:nth-child(even){background:#FAF6ED}
+.nx-tbl .n{text-align:right}
+.nx-tbl td{font-size:15px;color:#2a1418}
+.nx-tbl td.r{font-size:13.5px;color:var(--ink-muted)}
+.nx-tbl td b{font-weight:600;letter-spacing:.2px}
+.nx-tbl td small{margin-left:6px;font-size:12.5px;color:var(--ink-muted)}
+@media(max-width:379px){.nx-tbl td small{display:none}}
+.nx-tbl .up{color:#1E7B3E}.nx-tbl .dn{color:#B3261E}
+.nx-tbl .tri{display:inline-block;width:0;height:0;margin-right:5px;vertical-align:1px;border-left:6px solid transparent;border-right:6px solid transparent}
+.nx-tbl .up .tri{border-bottom:10px solid #4CAF50}
+.nx-tbl .dn .tri{border-top:10px solid #D93025}
+.nx-tbl tr.lk td{color:#A79C8D}
+.nx-tbl tr.lk .lkn{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.nx-tbl tr.lk svg{width:14px;height:14px;flex:none;fill:none;stroke:#B8860B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nx-tb-ft{display:block;padding:14px;border-top:1px solid rgba(61,50,40,.09);font-size:14.5px;color:var(--maroon);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:480px){.nx-tbl col.c-n{width:78px}.nx-tbl col.c-m{width:88px}.nx-tbl col.c-r{width:48px}.nx-tbl col.c-l{width:88px}}
 .nx-fine{margin:22px auto 0;max-width:520px;font-size:12.5px;line-height:1.7;color:var(--ink-muted)}
 
 /* ③ จากผู้ร่วมก่อตั้ง (A361.2 · จูน "ให้นายแนะนำ ขอแบบไม่รก") — คำพูดเป็นพระเอก · ความโปร่งใสย่อเหลือบรรทัดเดียว */
@@ -344,26 +342,25 @@ body.nx-dr-open{overflow:hidden}
     <h2 class="nx-h2">10 อันดับขาขึ้น<br><em>หุ้น S&amp;P 500 สัปดาห์นี้</em></h2>
     <p class="nx-sub">ดูฟรีอันดับ 6–10 · สมาชิกเห็นครบทุกอันดับ พร้อมเหตุผลที่ถูกคัด</p>
 
-    <div class="nx-card">
-      <div class="nx-card-hd"><b>สแกนรายสัปดาห์</b><span>ข้อมูลถึง 27 พ.ย. 2026</span></div>
-      <div class="nx-cols" aria-hidden="true"><span>#</span><span>หุ้น</span><span>6 เดือน</span><span>1 ปี</span></div>
-      <div class="nx-lockzone">
-      <ol class="nx-rows" aria-hidden="true">
-        <li class="nx-row lk"><span class="nx-rk">1</span><span class="nx-stk"><span class="nx-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg></span><span class="nx-nm"><span class="nx-sk" style="width:46px"></span><span class="nx-sk s2" style="width:118px"></span></span></span><span><span class="nx-sk n"></span></span><span><span class="nx-sk n"></span></span></li>
-        <li class="nx-row lk"><span class="nx-rk">2</span><span class="nx-stk"><span class="nx-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg></span><span class="nx-nm"><span class="nx-sk" style="width:38px"></span><span class="nx-sk s2" style="width:96px"></span></span></span><span><span class="nx-sk n"></span></span><span><span class="nx-sk n"></span></span></li>
-        <li class="nx-row lk"><span class="nx-rk">3</span><span class="nx-stk"><span class="nx-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg></span><span class="nx-nm"><span class="nx-sk" style="width:42px"></span><span class="nx-sk s2" style="width:132px"></span></span></span><span><span class="nx-sk n"></span></span><span><span class="nx-sk n"></span></span></li>
-        <li class="nx-row lk"><span class="nx-rk">4</span><span class="nx-stk"><span class="nx-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg></span><span class="nx-nm"><span class="nx-sk" style="width:36px"></span><span class="nx-sk s2" style="width:104px"></span></span></span><span><span class="nx-sk n"></span></span><span><span class="nx-sk n"></span></span></li>
-        <li class="nx-row lk"><span class="nx-rk">5</span><span class="nx-stk"><span class="nx-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg></span><span class="nx-nm"><span class="nx-sk" style="width:50px"></span><span class="nx-sk s2" style="width:88px"></span></span></span><span><span class="nx-sk n"></span></span><span><span class="nx-sk n"></span></span></li>
-      </ol>
-      <a class="nx-lockpill" href="https://app.jptrustlearning.com/new"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>อันดับ 1–5 เปิดให้สมาชิก</a>
-      </div>
-      <ol class="nx-rows" start="6">
-        <li class="nx-row"><span class="nx-rk">6</span><span class="nx-stk"><span class="nx-logo"><img src="logos/AIZ.png" alt="" width="36" height="36" loading="lazy" onerror="this.parentNode.textContent='A'"></span><span class="nx-nm"><b>AIZ</b><small>Assurant</small></span></span><span class="nx-pct">+31.9%</span><span class="nx-pct">+45.0%</span></li>
-        <li class="nx-row"><span class="nx-rk">7</span><span class="nx-stk"><span class="nx-logo"><img src="logos/BIIB.png" alt="" width="36" height="36" loading="lazy" onerror="this.parentNode.textContent='B'"></span><span class="nx-nm"><b>BIIB</b><small>Biogen</small></span></span><span class="nx-pct">+34.8%</span><span class="nx-pct">+45.2%</span></li>
-        <li class="nx-row"><span class="nx-rk">8</span><span class="nx-stk"><span class="nx-logo"><img src="logos/MSI.png" alt="" width="36" height="36" loading="lazy" onerror="this.parentNode.textContent='M'"></span><span class="nx-nm"><b>MSI</b><small>Motorola Solutions</small></span></span><span class="nx-pct">+35.1%</span><span class="nx-pct">+47.9%</span></li>
-        <li class="nx-row"><span class="nx-rk">9</span><span class="nx-stk"><span class="nx-logo"><img src="logos/GILD.png" alt="" width="36" height="36" loading="lazy" onerror="this.parentNode.textContent='G'"></span><span class="nx-nm"><b>GILD</b><small>Gilead Sciences</small></span></span><span class="nx-pct">+31.7%</span><span class="nx-pct">+40.1%</span></li>
-        <li class="nx-row"><span class="nx-rk">10</span><span class="nx-stk"><span class="nx-logo" aria-hidden="true">E</span><span class="nx-nm"><b>EG</b><small>Everest Group</small></span></span><span class="nx-pct">+34.6%</span><span class="nx-pct">+38.8%</span></li>
-      </ol>
+    <div class="nx-tb">
+      <div class="nx-tb-hd"><b>สแกนรายสัปดาห์</b><span>ข้อมูลถึง 27 พ.ย. 2026</span></div>
+      <table class="nx-tbl">
+        <colgroup><col class="c-r"><col><col class="c-m"><col class="c-n"><col class="c-l"></colgroup>
+        <thead><tr><th>#</th><th>หุ้น</th><th class="n">1 เดือน</th><th class="n">6 เดือน</th><th class="n">1 ปี</th></tr></thead>
+        <tbody>
+          <tr class="lk"><td class="r">1</td><td colspan="4"><span class="lkn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>เปิดให้สมาชิก</span></td></tr>
+          <tr class="lk"><td class="r">2</td><td colspan="4"><span class="lkn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>เปิดให้สมาชิก</span></td></tr>
+          <tr class="lk"><td class="r">3</td><td colspan="4"><span class="lkn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>เปิดให้สมาชิก</span></td></tr>
+          <tr class="lk"><td class="r">4</td><td colspan="4"><span class="lkn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>เปิดให้สมาชิก</span></td></tr>
+          <tr class="lk"><td class="r">5</td><td colspan="4"><span class="lkn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>เปิดให้สมาชิก</span></td></tr>
+          <tr><td class="r">6</td><td title="Assurant"><b>AIZ</b><small>Assurant</small></td><td class="n up"><i class="tri"></i>15.2%</td><td class="n up">31.9%</td><td class="n up">45.0%</td></tr>
+          <tr><td class="r">7</td><td title="Biogen"><b>BIIB</b><small>Biogen</small></td><td class="n up"><i class="tri"></i>8.3%</td><td class="n up">34.8%</td><td class="n up">45.2%</td></tr>
+          <tr><td class="r">8</td><td title="Motorola Solutions"><b>MSI</b><small>Motorola Solutions</small></td><td class="n up"><i class="tri"></i>12.7%</td><td class="n up">35.1%</td><td class="n up">47.9%</td></tr>
+          <tr><td class="r">9</td><td title="Gilead Sciences"><b>GILD</b><small>Gilead Sciences</small></td><td class="n up"><i class="tri"></i>11.2%</td><td class="n up">31.7%</td><td class="n up">40.1%</td></tr>
+          <tr><td class="r">10</td><td title="Everest Group"><b>EG</b><small>Everest Group</small></td><td class="n up"><i class="tri"></i>12.7%</td><td class="n up">34.6%</td><td class="n up">38.8%</td></tr>
+        </tbody>
+      </table>
+      <a class="nx-tb-ft" href="https://app.jptrustlearning.com/new">ดูครบทุกอันดับ</a>
     </div>
     <p class="nx-fine">ตัวเลขคือผลตอบแทนที่ผ่านมาของตัวหุ้นเอง ไม่ใช่ผลของกลยุทธ์ใดๆ และไม่ใช่คำแนะนำให้ซื้อ · นับ 481 ตัวจากสมาชิกดัชนี · การลงทุนมีความเสี่ยง ผลในอดีตไม่รับประกันผลในอนาคต</p>
 
