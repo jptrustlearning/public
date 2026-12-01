@@ -315,6 +315,35 @@ body.nx-dr-open{overflow:hidden}
 /* หัวเว็บจอ 360px: ฟอนต์จริง (Cinzel) ดันปุ่ม 3 ขีดเกินขอบ 8–10px (เป็นมาตั้งแต่หน้าแรกเดิม) → บีบระยะ */
 @media(max-width:379px){.nav-signup{padding:10px 12px;font-size:13px}.brand{gap:8px}.nav-right{gap:8px}.brand-owl{width:30px}}
 .nx-plan .k,.nx-plan .n,.nx-steps li{font-weight:400}
+
+/* ===== v4 สีตัวอักษร (A362.2 · จูน "สีฟร้อนกลมกลืนกับฉากเกินไป นายลองดีไซน์สีฟร้อนสิ")
+   พื้นเข้ม: ตัวหลักขาวอุ่นสว่าง #FFFDF8 + เงาจางกันจม · คำเน้นเป็นทองฟอยล์ไล่ลงแนวตั้ง (มีไฮไลต์บน → ทองเข้มล่าง) + เรืองบางๆ
+   คำโปรยสว่างขึ้น (86%) · คำเน้นในคำโปรยเป็นทองสด #F6D77A · พื้นครีม: หัวข้อเข้มขึ้น + คำเน้นเลือดหมูอิ่มขึ้น #8C1C2E ===== */
+:root{--t-hi:#FFFFFF;--t-sub:rgba(255,255,255,.88);--g-pop:#FFD66B;
+  --g-foil:linear-gradient(180deg,#FFF7DA 0%,#FFE08A 40%,#F5C24E 75%,#E8AE35 100%)}
+.dark .nx-h1,.dark .nx-h2,.nx-qt{color:var(--t-hi);text-shadow:0 2px 22px rgba(0,0,0,.55)}
+.dark .nx-h1,.nx-qt{font-weight:600}
+.dark .nx-h1 em{font-size:1.06em}
+.dark .nx-h1 em,.dark .nx-h2 em{background:var(--g-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;filter:drop-shadow(0 0 18px rgba(255,214,107,.35)) drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.dark .nx-sub,.nx-open p{color:var(--t-sub)}
+.dark .nx-sub b,.nx-hero .nx-sub b{color:var(--g-pop);font-weight:600}
+.nx-eyebrow,.dark .nx-label{color:#FFD66B}
+.nx-rule{background:linear-gradient(90deg,#C9962E,#FFF0BE,#C9962E);height:2px}
+.nx-qa{color:var(--g-pop)}
+.nx-qmark{color:#F2CF6B}
+.nx-who b{color:#FFFFFF}
+.nx-who small{color:rgba(255,248,235,.7)}
+.dark .nx-link{color:#F8E7B8;border-bottom-color:rgba(246,215,122,.55)}
+.dark .nx-btn.ghost{color:#FFFFFF;border-color:rgba(255,214,107,.7)}
+.nx-st b{background:var(--g-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nx-st b small{-webkit-text-fill-color:rgba(255,240,200,.85)}
+.nx-st em{color:rgba(255,255,255,.78)}
+/* พื้นครีม */
+.nx-h2{color:#1E0C11}
+.nx-h2 em{color:#8C1C2E}
+.nx-sub{color:#5F5247}
+.nx-label{color:#9A7416}
 </style>
 </head>
 <body>
