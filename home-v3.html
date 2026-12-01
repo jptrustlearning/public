@@ -161,6 +161,31 @@
   .nx-steps li{font-size:14.5px}
 }
 @media(prefers-reduced-motion:reduce){.nx-btn{transition:none}.nx-btn:hover{transform:none}}
+
+/* ===== เมนู 3 ขีด แบบ Binance (A361.1) — แผงครีมเต็มสูงจากขวา เหลือขอบหน้าเดิมให้เห็นนิดเดียว ===== */
+.nx-dr-bg{position:fixed;inset:0;z-index:300;background:rgba(26,10,14,.45);opacity:0;transition:opacity .25s ease}
+.nx-dr{position:fixed;top:0;right:0;bottom:0;z-index:301;width:min(95vw,440px);display:flex;flex-direction:column;
+  background:#FFFEF8;box-shadow:-18px 0 50px rgba(26,10,14,.25);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  overflow-y:auto;overscroll-behavior:contain;padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.nx-dr.on{transform:none}
+.nx-dr-bg.on{opacity:1}
+.nx-dr-top{display:flex;justify-content:flex-end;padding:14px 14px 4px}
+.nx-dr-x{width:48px;height:48px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;color:#5A3D20;border-radius:12px}
+.nx-dr-x svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.nx-dr-x:hover{background:rgba(114,47,55,.06)}
+.nx-dr-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 24px 18px}
+.nx-dr-btns a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-size:17px;font-weight:500;text-decoration:none}
+.nx-dr-login{background:#F3ECDD;color:#2a1418}
+.nx-dr-join{background:linear-gradient(135deg,#F4E4BA 0%,#D4AF37 50%,#C79A1E 100%);color:#1a0a0e;font-weight:600!important}
+.nx-dr-list{display:flex;flex-direction:column;padding:4px 12px}
+.nx-dr-list a{display:flex;align-items:center;gap:20px;min-height:64px;padding:0 14px;border-radius:12px;text-decoration:none;color:#2a1418;font-size:19px;font-weight:500}
+.nx-dr-list a:hover,.nx-dr-list a:focus-visible{background:rgba(212,175,55,.10);outline:none}
+.nx-dr-list svg{flex:none;width:27px;height:27px;fill:none;stroke:#722F37;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nx-dr-list em{font-style:normal;margin-left:-8px;padding:3px 9px;border-radius:7px;background:linear-gradient(135deg,#F4E4BA,#D4AF37);
+  color:#1a0a0e;font-size:12.5px;font-weight:600;white-space:nowrap;position:relative}
+.nx-dr-list em::before{content:"";position:absolute;left:-5px;top:50%;transform:translateY(-50%);border:5px solid transparent;border-right-color:#E6CB6E;border-left:0}
+body.nx-dr-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.nx-dr,.nx-dr-bg{transition:none}}
 </style>
 </head>
 <body>
@@ -212,14 +237,31 @@
       </button>
     </div>
   </div>
-  <nav class="nav-menu" id="navMenu" aria-label="เมนูหลัก">
-    <a href="https://app.jptrustlearning.com/sector-rotation" target="_blank" rel="noopener"><span>Dashboard</span><span class="k">Dashboard</span></a>
-    <a href="https://app.jptrustlearning.com/jptrust-toolkit" target="_blank" rel="noopener"><span>Tool &amp; Kit</span><span class="k">Tools</span></a>
-    <a href="dividend-calculator.html"><span>เครื่องคำนวณปันผล</span><span class="k">Dividend</span></a>
-    <a href="pricing.html"><span>แพ็กเกจสมาชิก</span><span class="k">Plans</span></a>
-    <a href="https://app.jptrustlearning.com"><span>เข้าระบบสมาชิก</span><span class="k">Login</span></a>
-  </nav>
+  <!-- A361.1: เมนูมือถือย้ายไป #navDrawer (แผงเลื่อนจากขวา) -->
 </header>
+
+<!-- ===== เมนู 3 ขีด = แผงเลื่อนจากขวาแบบ Binance (A361.1 · จูน 17:46 "เมนู3ขีดให้ทำแบบนี้")
+     ปุ่ม 2 อันบนสุด (เข้าระบบ / สมัครสมาชิก) แล้วรายการใหญ่พร้อมไอคอน · ป้ายราคาที่แพ็กเกจ = ป้าย "ใหม่" ของ Binance ===== -->
+<div class="nx-dr-bg" id="drawerBg" hidden></div>
+<aside class="nx-dr" id="navDrawer" role="dialog" aria-modal="true" aria-label="เมนู" hidden>
+  <div class="nx-dr-top">
+    <button type="button" class="nx-dr-x" id="drawerClose" aria-label="ปิดเมนู"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="nx-dr-btns">
+    <a class="nx-dr-login" href="https://app.jptrustlearning.com">เข้าระบบ</a>
+    <a class="nx-dr-join" href="https://app.jptrustlearning.com/new">สมัครสมาชิก</a>
+  </div>
+  <nav class="nx-dr-list" aria-label="เมนูหลัก">
+    <a href="#scan"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/><path d="M7.5 12.5v-2M10.5 12.5V8M13.5 12.5v-3"/></svg><span>สแกนหุ้นสัปดาห์นี้</span></a>
+    <a href="pricing.html"><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/></svg><span>แพ็กเกจสมาชิก</span><em>฿150/เดือน</em></a>
+    <a href="library.html"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M19 19H6"/><path d="M9 7h6M9 11h6"/></svg><span>ห้องสมุด</span></a>
+    <a href="https://app.jptrustlearning.com/sector-rotation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 19l2.5-3 2 1.5 2-3"/></svg><span>Dashboard กลุ่มอุตสาหกรรม</span></a>
+    <a href="https://app.jptrustlearning.com/jptrust-toolkit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.5 9h17v10a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19z"/><path d="M8.5 9V6.5A1.5 1.5 0 0110 5h4a1.5 1.5 0 011.5 1.5V9"/><path d="M3.5 13.5h17"/><path d="M10 13.5v2h4v-2"/></svg><span>Tool &amp; Kit</span></a>
+    <a href="dividend-calculator.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>เครื่องคำนวณปันผล</span></a>
+    <a href="https://app.jptrustlearning.com/whyjptrustlearning"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ทำไมต้อง JP Trust</span></a>
+    <a href="#" id="menuContact"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3z"/><path d="M8 10h8M8 13h5"/></svg><span>ติดต่อเรา</span></a>
+  </nav>
+</aside>
 
 <!-- ===== ① กล่อง 4 ช่อง (ซิกเนเจอร์) + คำสัญญา ===== -->
 <section class="nx-hero dark">
@@ -483,19 +525,37 @@
   });
   document.addEventListener('click',function(e){drops.forEach(function(nl){if(!nl.contains(e.target))nl.classList.remove('open');});});
 })();
-/* เมนูมือถือ + modal ติดต่อ */
+/* เมนู 3 ขีด = แผงเลื่อนจากขวา (A361.1) + modal ติดต่อ */
 (function(){
-  var burger=document.getElementById('navBurger'), menu=document.getElementById('navMenu'), cm=document.getElementById('contactModal');
-  function closeMenu(){if(menu){menu.classList.remove('open');} if(burger){burger.setAttribute('aria-expanded','false');}}
-  if(burger&&menu){
-    burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');});
-    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+  var burger=document.getElementById('navBurger'), dr=document.getElementById('navDrawer'), bg=document.getElementById('drawerBg'),
+      x=document.getElementById('drawerClose'), cm=document.getElementById('contactModal');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, t=0;
+  function isOpen(){return dr&&!dr.hidden&&dr.classList.contains('on');}
+  function openMenu(){
+    if(!dr) return; clearTimeout(t); dr.hidden=false; bg.hidden=false;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){dr.classList.add('on');bg.classList.add('on');});});
+    document.body.classList.add('nx-dr-open'); if(burger) burger.setAttribute('aria-expanded','true');
+    setTimeout(function(){x&&x.focus();},reduce?0:120);
+  }
+  function closeMenu(keepFocus){
+    if(!dr||dr.hidden) return; dr.classList.remove('on'); bg.classList.remove('on');
+    document.body.classList.remove('nx-dr-open'); if(burger) burger.setAttribute('aria-expanded','false');
+    t=setTimeout(function(){dr.hidden=true;bg.hidden=true;},reduce?0:320);
+    if(!keepFocus&&burger) burger.focus();
+  }
+  if(burger&&dr){
+    burger.setAttribute('aria-controls','navDrawer');
+    burger.addEventListener('click',function(){isOpen()?closeMenu():openMenu();});
+    x.addEventListener('click',function(){closeMenu();});
+    bg.addEventListener('click',function(){closeMenu();});
+    dr.querySelectorAll('.nx-dr-list a,.nx-dr-btns a').forEach(function(a){if(a.id!=='menuContact')a.addEventListener('click',function(){closeMenu(true);});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen())closeMenu();});
   }
   if(!cm) return;
-  function openC(e){if(e)e.preventDefault();cm.hidden=false;document.body.style.overflow='hidden';closeMenu();}
+  function openC(e){if(e)e.preventDefault();closeMenu(true);cm.hidden=false;document.body.style.overflow='hidden';}
   function closeC(){cm.hidden=true;document.body.style.overflow='';}
   ['contactDoor','footContact','menuContact','menuContactTop'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('click',openC);});
-  var x=document.getElementById('contactClose'); if(x) x.addEventListener('click',closeC);
+  var cx=document.getElementById('contactClose'); if(cx) cx.addEventListener('click',closeC);
   cm.addEventListener('click',function(e){if(e.target===cm)closeC();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cm.hidden)closeC();});
 })();
