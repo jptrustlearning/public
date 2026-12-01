@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@200;300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@200;300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="jpt-home.css">
 <!-- A362 แบบร่างหน้าแรก v4 = v3 (A361–A361.5) + โทน Luxury Wealth Banking × Premium Fintech × Burgundy Wealth
      (จูน 1 ธ.ค. 2026 18:33 "JPTrust ใช้แนวทาง Luxury Wealth Banking + Premium Fintech … เอาความหรูและความน่าเชื่อถือของ UOB Wealth Banking มาผสมกับเอกลักษณ์ Burgundy Wealth ของ JPTrust นายลองผสมๆให้หน่อย")
@@ -293,6 +293,28 @@ body.nx-dr-open{overflow:hidden}
 .nx-dr-login{background:var(--mocha)!important;color:#FFF8EE!important;gap:8px}
 .nx-dr-login svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nx-dr-join{background:linear-gradient(135deg,#F2DFA6 0%,#DDBE63 46%,#B8892A 100%)!important}
+
+/* ===== v4 ฟอนต์หรู (A362.1 · จูน "font ทำให้ดูไม่พรีเมียม ลองดูของ uob … ตัว font ของเราต้องดึงสายตา")
+   หัวข้อ = Noto Serif Thai (เซริฟไทยโมเดิร์น เข้าชุดกับ Cinzel / DM Serif Display ของแบรนด์ · ดึงสายตา)
+   เนื้อความ ปุ่ม ตาราง เมนู = IBM Plex Sans Thai น้ำหนักบาง (โทนเดียวกับ UOB Wealth)
+   กล่อง 4 ช่อง + footer คงฟอนต์เดิม (Anuphan) — ซิกเนเจอร์ไม่แตะ ===== */
+:root{--f-head:'Noto Serif Thai','Anuphan',serif;--f-body:'IBM Plex Sans Thai','Anuphan',sans-serif}
+.nx-hero,.nx-sec,.nx-strip,.nx-dr{font-family:var(--f-body)}
+.nx-quad .quad-wrap{font-family:'Anuphan',sans-serif}
+.nx-h1{font-family:var(--f-head);font-weight:500;letter-spacing:0;line-height:1.42}
+.nx-h2{font-family:var(--f-head);font-weight:500;letter-spacing:0;line-height:1.45}
+.nx-qt{font-family:var(--f-head);font-weight:500;line-height:1.55}
+.nx-sub,.nx-qa,.nx-open p,.nx-feat span span,.nx-fcards span,.nx-fine{font-weight:300}
+.nx-sub b{font-weight:500}
+.nx-btn{font-weight:500}
+.nx-feat b,.nx-fcards b,.nx-tb-hd b,.nx-who b{font-weight:500}
+.nx-dr-list a{font-weight:400}
+.nx-dr-btns a{font-weight:500}
+.nx-tbl td b{font-weight:600}
+.nx-checks li{font-weight:400}
+/* หัวเว็บจอ 360px: ฟอนต์จริง (Cinzel) ดันปุ่ม 3 ขีดเกินขอบ 8–10px (เป็นมาตั้งแต่หน้าแรกเดิม) → บีบระยะ */
+@media(max-width:379px){.nav-signup{padding:10px 12px;font-size:13px}.brand{gap:8px}.nav-right{gap:8px}.brand-owl{width:30px}}
+.nx-plan .k,.nx-plan .n,.nx-steps li{font-weight:400}
 </style>
 </head>
 <body>
