@@ -18,7 +18,7 @@
      + "ของเรามีซิกเนเจอร์คือ กล่องนี้ต้องไว้หน้าแรก และโทนสีของเรา")
      ไฟล์นี้สร้างจาก jptrustdocs/app/home-v3/build_home_v3.py — แก้ที่ template แล้ว build ใหม่ ไม่แก้ไฟล์นี้ตรงๆ
      nav · กล่อง 4 ช่อง · footer · modal ติดต่อ ดึงจาก index.html ตัวจริงทุกครั้งที่ build (หน้าตาเหมือนเดิม 100%)
-     หน้าละ 4 ช่วง: ① กล่อง 4 ช่อง + คำสัญญา ② สแกนสัปดาห์นี้ (ฟรี 6–10) ③ ทำไมเชื่อได้ ④ สมาชิกได้อะไร + สมัคร -->
+     หน้าละ 4 ช่วง: ① กล่อง 4 ช่อง + คำสัญญา ② สแกนสัปดาห์นี้ (ฟรี 6–10) ③ จากผู้ร่วมก่อตั้ง ④ สมาชิกได้อะไร + สมัคร -->
 <style id="nx-css">
 /* ===== A361 · ช่วงละเรื่องเดียว · ตรงกลาง · ช่องไฟเยอะ · โทนบ้าน เลือดหมู / ทอง / ครีม ===== */
 .nx-sec{padding:clamp(72px,13vw,128px) 0;position:relative}
@@ -103,30 +103,21 @@
 .nx-lockpill svg{width:17px;height:17px;fill:none;stroke:#D4AF37;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nx-fine{margin:22px auto 0;max-width:520px;font-size:12.5px;line-height:1.7;color:var(--ink-muted)}
 
-/* ③ ทำไมเชื่อได้ */
-.nx-founder{margin:40px auto 0;max-width:520px;padding:30px 24px 26px;border-radius:22px;
-  background:linear-gradient(160deg,rgba(212,175,55,.10),rgba(212,175,55,.02) 50%,rgba(26,10,14,.25));border:1px solid rgba(212,175,55,.28)}
-.nx-founder img{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 18px;
-  box-shadow:0 0 0 3px #1a0a0e,0 0 0 4.5px rgba(212,175,55,.8),0 12px 28px rgba(0,0,0,.45)}
-.nx-founder .q{font-weight:600;font-size:clamp(21px,5.4vw,26px);line-height:1.5;color:#FFF6E4}
-.nx-founder .q span{display:block}
-.nx-founder .a{margin-top:14px;font-size:17px;line-height:1.6;color:var(--gold-light)}
-.nx-founder .a span{display:inline-block}
-.nx-founder .who{margin-top:20px;padding-top:16px;border-top:1px dashed rgba(212,175,55,.3);font-size:13.5px;color:rgba(244,228,186,.7)}
-.nx-founder .who b{display:block;font-weight:600;font-size:15px;color:#F4E4BA}
-.nx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:44px auto 0;max-width:520px}
-.nx-stat{padding:4px 2px}
-.nx-stat b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(32px,8.5vw,44px);line-height:1;
-  background:linear-gradient(135deg,#F4E4BA,#D4AF37);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.nx-stat b small{font-family:'Anuphan',sans-serif;font-size:15px;font-weight:500}
-.nx-stat span{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:rgba(244,228,186,.72)}
-.nx-proof{margin:40px auto 0;max-width:520px;display:grid;gap:12px}
-.nx-proof a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:16px;text-align:left;text-decoration:none;
-  background:rgba(255,246,228,.04);border:1px solid rgba(212,175,55,.25);color:#FFF6E4;transition:background .2s,border-color .2s}
-.nx-proof a:hover{background:rgba(255,246,228,.08);border-color:rgba(212,175,55,.5)}
-.nx-proof a b{display:block;font-weight:600;font-size:16px}
-.nx-proof a small{display:block;margin-top:2px;font-size:13px;color:rgba(244,228,186,.66)}
-.nx-proof a svg{flex:none;width:20px;height:20px;fill:none;stroke:#D4AF37;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ③ จากผู้ร่วมก่อตั้ง (A361.2 · จูน "ให้นายแนะนำ ขอแบบไม่รก") — คำพูดเป็นพระเอก · ความโปร่งใสย่อเหลือบรรทัดเดียว */
+.nx-qmark{display:block;height:46px;font-family:'DM Serif Display',serif;font-size:96px;line-height:1;color:#D4AF37;opacity:.9}
+.nx-qt{margin-top:6px;font-weight:600;font-size:clamp(25px,6.6vw,38px);line-height:1.45;color:#FFF6E4}
+.nx-qt span{display:block}
+.nx-qa{margin-top:18px;font-size:clamp(17px,4.2vw,20px);line-height:1.6;color:var(--gold-light)}
+.nx-qa span{display:inline-block}
+.nx-who{display:inline-flex;align-items:center;gap:14px;margin-top:30px;text-align:left}
+.nx-who img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #1a0a0e,0 0 0 3.5px rgba(212,175,55,.85)}
+.nx-who b{display:block;font-weight:600;font-size:16px;color:#F4E4BA;line-height:1.35}
+.nx-who small{display:block;font-size:13.5px;color:rgba(244,228,186,.66)}
+.nx-open{margin:56px auto 0;max-width:520px;padding-top:30px;border-top:1px solid rgba(212,175,55,.22)}
+.nx-open p{font-size:15.5px;line-height:1.7;color:rgba(244,228,186,.74)}
+.nx-open p span{display:inline-block}
+.nx-open div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;margin-top:16px}
+.nx-open .nx-link{font-size:15px}
 
 /* ④ สมาชิกได้อะไร */
 .nx-feats{list-style:none;margin:40px auto 0;padding:8px 0;max-width:520px;text-align:left;background:#FFFEF8;border:1px solid var(--gold-border);
@@ -383,29 +374,28 @@ body.nx-dr-open{overflow:hidden}
   </div>
 </section>
 
-<!-- ===== ③ ทำไมเชื่อได้: สารจากผู้ร่วมก่อตั้ง + ตัวเลข + เปิดทั้งผลที่ไม่ผ่าน ===== -->
+<!-- ===== ③ จากผู้ร่วมก่อตั้ง (A361.2) — คำพูดผู้ก่อตั้ง (ข้อความ A343 เดิม) + บรรทัดความโปร่งใส 1 บรรทัด ===== -->
 <section class="nx-sec dark">
   <div class="nx-in">
-    <span class="nx-label">Why JP Trust</span>
-    <h2 class="nx-h2">เราเปิดให้ดู<br><em>ทั้งที่ผ่าน และที่ไม่ผ่าน</em></h2>
-    <p class="nx-sub">ทุกกลยุทธ์ผ่านการตรวจ look-ahead และ walk-forward ก่อนนับเป็นผล ตัวเลขที่พลาดบันทึกไว้ ไม่ลบทิ้ง</p>
-
-    <figure class="nx-founder">
-      <img src="founder-watcharaphon.jpg" width="480" height="480" loading="lazy" decoding="async" alt="วัชรพล บุบผามะตานัง ผู้ร่วมก่อตั้ง JP Trust Learning">
-      <p class="q"><span>หุ้นมีเป็นพันตัว</span><span>ไม่รู้จะเลือกตัวไหน</span><span>ไม่รู้จะใช้กลยุทธ์อะไร</span></p>
-      <p class="a"><span>เราคัดมาให้ดู</span> <span>พร้อมคำตอบว่าทำไมถึงถูกคัด</span></p>
-      <figcaption class="who"><b>วัชรพล บุบผามะตานัง</b>ผู้ร่วมก่อตั้ง JP Trust Learning</figcaption>
+    <span class="nx-label">From the Founder</span>
+    <figure style="margin:0">
+      <span class="nx-qmark" aria-hidden="true">&ldquo;</span>
+      <blockquote style="margin:0">
+        <p class="nx-qt"><span>หุ้นมีเป็นพันตัว</span><span>ไม่รู้จะเลือกตัวไหน</span><span>ไม่รู้จะใช้กลยุทธ์อะไร</span></p>
+        <p class="nx-qa"><span>เราคัดมาให้ดู</span> <span>พร้อมคำตอบว่าทำไมถึงถูกคัด</span></p>
+      </blockquote>
+      <figcaption class="nx-who">
+        <img src="founder-watcharaphon.jpg" width="480" height="480" loading="lazy" decoding="async" alt="วัชรพล บุบผามะตานัง">
+        <span><b>วัชรพล บุบผามะตานัง</b><small>ผู้ร่วมก่อตั้ง JP Trust Learning</small></span>
+      </figcaption>
     </figure>
 
-    <div class="nx-stats">
-      <div class="nx-stat"><b>30<small> ปี</small></b><span>ข้อมูลหุ้นสหรัฐฯ รวมหุ้นที่ออกจากดัชนีแล้ว</span></div>
-      <div class="nx-stat"><b>22<small> ปี</small></b><span>ข้อมูลทองรายชั่วโมง ที่ใช้ทดสอบจริง</span></div>
-      <div class="nx-stat"><b>481<small> ตัว</small></b><span>หุ้น S&amp;P 500 ที่สแกนทุกสัปดาห์</span></div>
-    </div>
-
-    <div class="nx-proof">
-      <a href="negative-results.html"><span><b>สิ่งที่เราทดสอบแล้วไม่ผ่าน</b><small>บัญชีผลลบ เปิดพร้อมหลักฐาน</small></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="corrections.html"><span><b>บันทึกการแก้ตัวเลขของเรา</b><small>ทุกครั้งที่ตัวเลขผิด เราจดไว้ให้ดู</small></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="nx-open">
+      <p><span>ทุกกลยุทธ์ทดสอบกับข้อมูลจริงก่อนเผยแพร่</span> <span>ตัวไหนไม่ผ่านเราบอก</span> <span>ตัวเลขที่เคยผิดเราจดไว้ให้ดู</span></p>
+      <div>
+        <a class="nx-link" href="negative-results.html">สิ่งที่ทดสอบแล้วไม่ผ่าน<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="nx-link" href="corrections.html">บันทึกการแก้ตัวเลข<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
