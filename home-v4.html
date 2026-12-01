@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@200;300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@200;300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Sans+Thai:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="jpt-home.css">
 <!-- A362 แบบร่างหน้าแรก v4 = v3 (A361–A361.5) + โทน Luxury Wealth Banking × Premium Fintech × Burgundy Wealth
      (จูน 1 ธ.ค. 2026 18:33 "JPTrust ใช้แนวทาง Luxury Wealth Banking + Premium Fintech … เอาความหรูและความน่าเชื่อถือของ UOB Wealth Banking มาผสมกับเอกลักษณ์ Burgundy Wealth ของ JPTrust นายลองผสมๆให้หน่อย")
@@ -294,11 +294,11 @@ body.nx-dr-open{overflow:hidden}
 .nx-dr-login svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nx-dr-join{background:linear-gradient(135deg,#F2DFA6 0%,#DDBE63 46%,#B8892A 100%)!important}
 
-/* ===== v4 ฟอนต์หรู (A362.1 · จูน "font ทำให้ดูไม่พรีเมียม ลองดูของ uob … ตัว font ของเราต้องดึงสายตา")
-   หัวข้อ = Noto Serif Thai (เซริฟไทยโมเดิร์น เข้าชุดกับ Cinzel / DM Serif Display ของแบรนด์ · ดึงสายตา)
+/* ===== v4 ฟอนต์หรู (A362.1 · จูน "font ทำให้ดูไม่พรีเมียม ลองดูของ uob … ตัว font ของเราต้องดึงสายตา") — A362.3 เปลี่ยนหัวข้อเป็น IBM Plex Sans Thai บางแล้ว ดูบล็อกท้าย
+   (เดิม) หัวข้อ = Noto Serif Thai (เซริฟไทยโมเดิร์น เข้าชุดกับ Cinzel / DM Serif Display ของแบรนด์ · ดึงสายตา)
    เนื้อความ ปุ่ม ตาราง เมนู = IBM Plex Sans Thai น้ำหนักบาง (โทนเดียวกับ UOB Wealth)
    กล่อง 4 ช่อง + footer คงฟอนต์เดิม (Anuphan) — ซิกเนเจอร์ไม่แตะ ===== */
-:root{--f-head:'Noto Serif Thai','Anuphan',serif;--f-body:'IBM Plex Sans Thai','Anuphan',sans-serif}
+:root{--f-head:'IBM Plex Sans Thai','Anuphan',sans-serif;--f-body:'IBM Plex Sans Thai','Anuphan',sans-serif}
 .nx-hero,.nx-sec,.nx-strip,.nx-dr{font-family:var(--f-body)}
 .nx-quad .quad-wrap{font-family:'Anuphan',sans-serif}
 .nx-h1{font-family:var(--f-head);font-weight:500;letter-spacing:0;line-height:1.42}
@@ -344,6 +344,17 @@ body.nx-dr-open{overflow:hidden}
 .nx-h2 em{color:#8C1C2E}
 .nx-sub{color:#5F5247}
 .nx-label{color:#9A7416}
+
+/* ===== v4 หัวข้อบางแบบ UOB (A362.3 · จูน 19:04 เลือก "ฟอนต์บางแบบ UOB + ขึ้นจริง")
+   หัวข้อ = IBM Plex Sans Thai Light 300 ตัวใหญ่ ช่องไฟกว้าง (Noto Serif Thai ของ A362.1 เลิกใช้) · คำเน้นทองฟอยล์ 400 ให้สีไล่ยังเห็น
+   สีจาก A362.2 คงเดิม (ขาวล้วน · ทองฟอยล์ · เงาจาง) ===== */
+.nx-h1,.dark .nx-h1{font-weight:300;letter-spacing:.2px;line-height:1.36}
+.dark .nx-h1 em{font-weight:400}
+.nx-h2{font-weight:300;line-height:1.4}
+.nx-h2 em{font-weight:400}
+.nx-qt{font-weight:300;line-height:1.5}
+.nx-hero .nx-h1{font-size:clamp(29px,8.2vw,60px)}
+@media(min-width:960px){.nx-hero .nx-h1{font-size:clamp(40px,3.8vw,54px)}}
 </style>
 </head>
 <body>
@@ -526,7 +537,7 @@ body.nx-dr-open{overflow:hidden}
 </section>
 
 <!-- ===== ② สแกนสัปดาห์นี้ (ของฟรี: อันดับ 6–10) ===== -->
-<section class="nx-sec cream" id="scan">
+<section class="nx-sec cream" id="scan"><span id="snapshot" aria-hidden="true"></span>
   <div class="nx-in nx-split">
    <div class="nx-split-tx">
     <span class="nx-label">Weekly Scan</span>
