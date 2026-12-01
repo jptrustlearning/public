@@ -378,6 +378,19 @@ body.nx-dr-open{overflow:hidden}
 .nx-qt{font-weight:300;line-height:1.5}
 .nx-hero .nx-h1{font-size:clamp(29px,8.2vw,60px)}
 @media(min-width:960px){.nx-hero .nx-h1{font-size:clamp(40px,3.8vw,54px)}}
+
+/* ===== หน้าต่างสารจากผู้ร่วมก่อตั้ง (A362.4) ===== */
+.nx-fm{position:fixed;inset:0;z-index:310;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;
+  background:rgba(14,5,8,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.nx-fm[hidden]{display:none}
+.nx-fm-card{position:relative;width:min(100%,480px);margin:auto;padding:46px 22px 30px;text-align:center;border-radius:16px;
+  background:var(--maroon-bg);border:1px solid rgba(212,175,55,.38);box-shadow:0 30px 80px rgba(0,0,0,.55);color:var(--light);font-family:var(--f-body)}
+.nx-fm-x{position:absolute;top:8px;right:8px;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#F8E7B8;cursor:pointer}
+.nx-fm-x:hover{background:rgba(255,255,255,.06)}
+.nx-fm-x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.nx-fm .nx-qt{font-size:clamp(24px,6.6vw,32px)}
+.nx-fm .nx-open{margin-top:34px;padding-top:24px}
+body.nx-fm-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -451,9 +464,38 @@ body.nx-dr-open{overflow:hidden}
     <a href="https://app.jptrustlearning.com/jptrust-toolkit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.5 9h17v10a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19z"/><path d="M8.5 9V6.5A1.5 1.5 0 0110 5h4a1.5 1.5 0 011.5 1.5V9"/><path d="M3.5 13.5h17"/><path d="M10 13.5v2h4v-2"/></svg><span>Tool &amp; Kit</span></a>
     <a href="dividend-calculator.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>เครื่องคำนวณปันผล</span></a>
     <a href="https://app.jptrustlearning.com/whyjptrustlearning"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ทำไมต้อง JP Trust</span></a>
+    <a href="#founder" id="menuFounder"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg><span>สารจากผู้ร่วมก่อตั้ง</span></a>
     <a href="#" id="menuContact"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3z"/><path d="M8 10h8M8 13h5"/></svg><span>ติดต่อเรา</span></a>
   </nav>
 </aside>
+
+<!-- ===== หน้าต่างสารจากผู้ร่วมก่อตั้ง (A362.4) · ข้อความ A343 เดิมทุกคำ ===== -->
+<div class="nx-fm" id="founderModal" role="dialog" aria-modal="true" aria-label="สารจากผู้ร่วมก่อตั้ง" hidden>
+  <div class="nx-fm-card dark">
+    <button type="button" class="nx-fm-x" id="founderClose" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="nx-label">From the Founder</span>
+    <figure style="margin:0">
+      <span class="nx-qmark" aria-hidden="true">&ldquo;</span>
+      <blockquote style="margin:0">
+        <p class="nx-qt"><span>หุ้นมีเป็นพันตัว</span><span>ไม่รู้จะเลือกตัวไหน</span><span>ไม่รู้จะใช้กลยุทธ์อะไร</span></p>
+        <span class="nx-rule" aria-hidden="true"></span>
+        <p class="nx-qa"><span>เราคัดมาให้ดู</span> <span>พร้อมคำตอบว่าทำไมถึงถูกคัด</span></p>
+      </blockquote>
+      <figcaption class="nx-who">
+        <img src="founder-watcharaphon.jpg" width="480" height="480" loading="lazy" decoding="async" alt="วัชรพล บุบผามะตานัง">
+        <span><b>วัชรพล บุบผามะตานัง</b><small>ผู้ร่วมก่อตั้ง JP Trust Learning</small></span>
+      </figcaption>
+    </figure>
+
+    <div class="nx-open">
+      <p><span>ทุกกลยุทธ์ทดสอบกับข้อมูลจริงก่อนเผยแพร่</span> <span>ตัวไหนไม่ผ่านเราบอก</span> <span>ตัวเลขที่เคยผิดเราจดไว้ให้ดู</span></p>
+      <div>
+        <a class="nx-link" href="negative-results.html">สิ่งที่ทดสอบแล้วไม่ผ่าน<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="nx-link" href="corrections.html">บันทึกการแก้ตัวเลข<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ===== ① กล่อง 4 ช่อง (ซิกเนเจอร์) + คำสัญญา · v4: เส้นแสงทองโค้งหลังกล่อง + ปุ่มคู่แบบธนาคาร ===== -->
 <section class="nx-hero dark">
@@ -602,32 +644,7 @@ body.nx-dr-open{overflow:hidden}
   </div>
 </section>
 
-<!-- ===== ③ จากผู้ร่วมก่อตั้ง (A361.2) — คำพูดผู้ก่อตั้ง (ข้อความ A343 เดิม) + บรรทัดความโปร่งใส 1 บรรทัด ===== -->
-<section class="nx-sec dark">
-  <div class="nx-in">
-    <span class="nx-label">From the Founder</span>
-    <figure style="margin:0">
-      <span class="nx-qmark" aria-hidden="true">&ldquo;</span>
-      <blockquote style="margin:0">
-        <p class="nx-qt"><span>หุ้นมีเป็นพันตัว</span><span>ไม่รู้จะเลือกตัวไหน</span><span>ไม่รู้จะใช้กลยุทธ์อะไร</span></p>
-        <span class="nx-rule" aria-hidden="true"></span>
-        <p class="nx-qa"><span>เราคัดมาให้ดู</span> <span>พร้อมคำตอบว่าทำไมถึงถูกคัด</span></p>
-      </blockquote>
-      <figcaption class="nx-who">
-        <img src="founder-watcharaphon.jpg" width="480" height="480" loading="lazy" decoding="async" alt="วัชรพล บุบผามะตานัง">
-        <span><b>วัชรพล บุบผามะตานัง</b><small>ผู้ร่วมก่อตั้ง JP Trust Learning</small></span>
-      </figcaption>
-    </figure>
-
-    <div class="nx-open">
-      <p><span>ทุกกลยุทธ์ทดสอบกับข้อมูลจริงก่อนเผยแพร่</span> <span>ตัวไหนไม่ผ่านเราบอก</span> <span>ตัวเลขที่เคยผิดเราจดไว้ให้ดู</span></p>
-      <div>
-        <a class="nx-link" href="negative-results.html">สิ่งที่ทดสอบแล้วไม่ผ่าน<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="nx-link" href="corrections.html">บันทึกการแก้ตัวเลข<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ===== ③ จากผู้ร่วมก่อตั้ง: ย้ายไปหน้าต่าง #founderModal แล้ว (A362.4 · จูน "เอาซ่อนไว้ตรงอื่นได้มั่ย") — เปิดจากเมนู 3 ขีด / ลิงก์ท้ายเว็บ / ลิงก์ #founder ===== -->
 
 <!-- ===== ④ สมาชิกได้อะไร + ราคา + สมัคร 3 ขั้น (สิทธิ์ตรงกับ pricing.html) ===== -->
 <section class="nx-sec warm" id="member">
@@ -695,6 +712,7 @@ body.nx-dr-open{overflow:hidden}
         <a href="dividend-calculator.html">เครื่องคำนวณปันผล</a>
           <a href="negative-results.html">ผลลบ</a>
           <a href="corrections.html">บันทึกการแก้ตัวเลข</a>
+        <a href="#founder" id="footFounder">สารจากผู้ร่วมก่อตั้ง</a>
         <a href="policy.html">นโยบายและข้อกำหนด</a>
       </div>
     </div>
@@ -768,8 +786,20 @@ body.nx-dr-open{overflow:hidden}
     burger.addEventListener('click',function(){isOpen()?closeMenu():openMenu();});
     x.addEventListener('click',function(){closeMenu();});
     bg.addEventListener('click',function(){closeMenu();});
-    dr.querySelectorAll('.nx-dr-list a,.nx-dr-btns a').forEach(function(a){if(a.id!=='menuContact')a.addEventListener('click',function(){closeMenu(true);});});
+    dr.querySelectorAll('.nx-dr-list a,.nx-dr-btns a').forEach(function(a){if(a.id!=='menuContact'&&a.id!=='menuFounder')a.addEventListener('click',function(){closeMenu(true);});});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen())closeMenu();});
+  }
+  /* หน้าต่างสารจากผู้ร่วมก่อตั้ง (A362.4) */
+  var fm=document.getElementById('founderModal'), fx=document.getElementById('founderClose'), fmFrom=null;
+  function openF(e){if(!fm)return; if(e)e.preventDefault(); fmFrom=document.activeElement; closeMenu(true); fm.hidden=false; document.body.classList.add('nx-fm-open'); setTimeout(function(){fx&&fx.focus();},30);}
+  function closeF(){if(!fm||fm.hidden)return; fm.hidden=true; document.body.classList.remove('nx-fm-open'); if(location.hash==='#founder'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search); if(fmFrom&&fmFrom.focus)fmFrom.focus();}
+  if(fm){
+    ['menuFounder','footFounder'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('click',openF);});
+    fx.addEventListener('click',closeF);
+    fm.addEventListener('click',function(e){if(e.target===fm)closeF();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fm.hidden)closeF();});
+    if(location.hash==='#founder') openF();
+    window.addEventListener('hashchange',function(){if(location.hash==='#founder')openF();});
   }
   if(!cm) return;
   function openC(e){if(e)e.preventDefault();closeMenu(true);cm.hidden=false;document.body.style.overflow='hidden';}
