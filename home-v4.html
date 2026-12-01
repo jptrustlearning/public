@@ -397,6 +397,26 @@ body.nx-fm-open{overflow:hidden}
 .nx-st b{background:none;-webkit-text-fill-color:currentColor;color:#FFFFFF;font-family:var(--f-body);font-weight:300;font-size:26px}
 .nx-st b small{-webkit-text-fill-color:rgba(255,255,255,.7)}
 .nx-strip{background:linear-gradient(180deg,#1a0a0e,#12060a)}
+
+/* ===== เมนู 3 ขีด: รวมหมวดไว้ใต้ "การลงทุน ›" แบบ UOB (A362.6 · จูน "ให้เรารวมหมวดไว้ที่หัวข้อการลงทุน แบบภาพตัวอย่าง")
+   ชั้นบน 5 หัวข้อ: การลงทุน › · แพ็กเกจสมาชิก · ทำไมต้อง JP Trust · สารจากผู้ร่วมก่อตั้ง · ติดต่อเรา
+   กด "การลงทุน ›" → หน้าย่อยเลื่อนเข้าจากขวา (สแกน · ห้องสมุด · Dashboard · Tool & Kit · ปันผล) + ปุ่ม ‹ ย้อนกลับ ===== */
+.nx-dr{overflow:hidden}
+.nx-dr-pages{position:relative;flex:1;min-height:0}
+.nx-dr-main,.nx-dr-sub{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.nx-dr-sub{transform:translateX(100%);visibility:hidden;background:#FFFEF8}
+.nx-dr.sub-on .nx-dr-main{transform:translateX(-30%);visibility:hidden}
+.nx-dr.sub-on .nx-dr-sub{transform:none;visibility:visible}
+.nx-dr-more{display:flex;align-items:center;gap:20px;width:100%;min-height:64px;padding:0 14px;border:0;border-radius:12px;background:none;cursor:pointer;
+  font:inherit;font-size:19px;font-weight:400;color:#2a1418;text-align:left}
+.nx-dr-more:hover,.nx-dr-more:focus-visible{background:rgba(212,175,55,.10);outline:none}
+.nx-dr-more svg{flex:none;width:27px;height:27px;fill:none;stroke:#722F37;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nx-dr-more .chev{width:22px;height:22px;margin-left:auto;stroke:#9A7416;stroke-width:2}
+.nx-dr-back{display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:4px 12px 6px;min-height:56px;padding:0 10px;border:0;border-bottom:1px solid rgba(61,50,40,.1);
+  background:none;cursor:pointer;font:inherit;font-size:18px;font-weight:500;color:#722F37;text-align:left}
+.nx-dr-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.nx-dr-main,.nx-dr-sub{transition:none}}
 </style>
 </head>
 <body>
@@ -458,21 +478,31 @@ body.nx-fm-open{overflow:hidden}
   <div class="nx-dr-top">
     <button type="button" class="nx-dr-x" id="drawerClose" aria-label="ปิดเมนู"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="nx-dr-btns">
-    <a class="nx-dr-login" href="https://app.jptrustlearning.com">เข้าระบบ<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></a>
-    <a class="nx-dr-join" href="https://app.jptrustlearning.com/new">สมัครสมาชิก</a>
-  </div>
-  <nav class="nx-dr-list" aria-label="เมนูหลัก">
-    <a href="#scan"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/><path d="M7.5 12.5v-2M10.5 12.5V8M13.5 12.5v-3"/></svg><span>สแกนหุ้นสัปดาห์นี้</span></a>
+  <div class="nx-dr-pages">
+   <div class="nx-dr-main" id="drMain">
+    <div class="nx-dr-btns">
+      <a class="nx-dr-login" href="https://app.jptrustlearning.com">เข้าระบบ<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></a>
+      <a class="nx-dr-join" href="https://app.jptrustlearning.com/new">สมัครสมาชิก</a>
+    </div>
+    <nav class="nx-dr-list" aria-label="เมนูหลัก">
+    <button type="button" class="nx-dr-more" id="drInvest" aria-expanded="false" aria-controls="drSub"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>การลงทุน</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <a href="pricing.html"><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/></svg><span>แพ็กเกจสมาชิก</span><em>฿150/เดือน</em></a>
+    <a href="https://app.jptrustlearning.com/whyjptrustlearning"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ทำไมต้อง JP Trust</span></a>
+    <a href="#founder" id="menuFounder"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg><span>สารจากผู้ร่วมก่อตั้ง</span></a>
+    <a href="#" id="menuContact"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3z"/><path d="M8 10h8M8 13h5"/></svg><span>ติดต่อเรา</span></a>
+    </nav>
+   </div>
+   <div class="nx-dr-sub" id="drSub" role="region" aria-label="การลงทุน">
+    <button type="button" class="nx-dr-back" id="drBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>การลงทุน</span></button>
+    <nav class="nx-dr-list" aria-label="การลงทุน">
+    <a href="#scan"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/><path d="M7.5 12.5v-2M10.5 12.5V8M13.5 12.5v-3"/></svg><span>สแกนหุ้นสัปดาห์นี้</span></a>
     <a href="library.html"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M19 19H6"/><path d="M9 7h6M9 11h6"/></svg><span>ห้องสมุด</span></a>
     <a href="https://app.jptrustlearning.com/sector-rotation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 19l2.5-3 2 1.5 2-3"/></svg><span>Dashboard กลุ่มอุตสาหกรรม</span></a>
     <a href="https://app.jptrustlearning.com/jptrust-toolkit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.5 9h17v10a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19z"/><path d="M8.5 9V6.5A1.5 1.5 0 0110 5h4a1.5 1.5 0 011.5 1.5V9"/><path d="M3.5 13.5h17"/><path d="M10 13.5v2h4v-2"/></svg><span>Tool &amp; Kit</span></a>
     <a href="dividend-calculator.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>เครื่องคำนวณปันผล</span></a>
-    <a href="https://app.jptrustlearning.com/whyjptrustlearning"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ทำไมต้อง JP Trust</span></a>
-    <a href="#founder" id="menuFounder"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg><span>สารจากผู้ร่วมก่อตั้ง</span></a>
-    <a href="#" id="menuContact"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3z"/><path d="M8 10h8M8 13h5"/></svg><span>ติดต่อเรา</span></a>
-  </nav>
+    </nav>
+   </div>
+  </div>
 </aside>
 
 <!-- ===== หน้าต่างสารจากผู้ร่วมก่อตั้ง (A362.4) · ข้อความ A343 เดิมทุกคำ ===== -->
@@ -784,7 +814,7 @@ body.nx-fm-open{overflow:hidden}
   function closeMenu(keepFocus){
     if(!dr||dr.hidden) return; dr.classList.remove('on'); bg.classList.remove('on');
     document.body.classList.remove('nx-dr-open'); if(burger) burger.setAttribute('aria-expanded','false');
-    t=setTimeout(function(){dr.hidden=true;bg.hidden=true;},reduce?0:320);
+    t=setTimeout(function(){dr.hidden=true;bg.hidden=true;dr.classList.remove('sub-on');var iv=document.getElementById('drInvest');if(iv)iv.setAttribute('aria-expanded','false');},reduce?0:320);
     if(!keepFocus&&burger) burger.focus();
   }
   if(burger&&dr){
@@ -794,6 +824,12 @@ body.nx-fm-open{overflow:hidden}
     bg.addEventListener('click',function(){closeMenu();});
     dr.querySelectorAll('.nx-dr-list a,.nx-dr-btns a').forEach(function(a){if(a.id!=='menuContact'&&a.id!=='menuFounder')a.addEventListener('click',function(){closeMenu(true);});});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen())closeMenu();});
+    /* หน้าย่อย "การลงทุน" (A362.6) */
+    var iv=document.getElementById('drInvest'), bk=document.getElementById('drBack');
+    if(iv&&bk){
+      iv.addEventListener('click',function(){dr.classList.add('sub-on');iv.setAttribute('aria-expanded','true');setTimeout(function(){bk.focus();},reduce?0:200);});
+      bk.addEventListener('click',function(){dr.classList.remove('sub-on');iv.setAttribute('aria-expanded','false');setTimeout(function(){iv.focus();},reduce?0:200);});
+    }
   }
   /* หน้าต่างสารจากผู้ร่วมก่อตั้ง (A362.4) */
   var fm=document.getElementById('founderModal'), fx=document.getElementById('founderClose'), fmFrom=null;
