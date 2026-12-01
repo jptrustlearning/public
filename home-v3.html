@@ -70,7 +70,7 @@
 }
 
 /* ② สแกนสัปดาห์นี้ — ตารางเรียบแบบ Trading Economics (A361.3 · จูน "ส่วนนี้ดูไม่สวย ทำแบบภาพที่2 ได้มั่ย")
-   แถวเตี้ย · สลับสีพื้น · ตัวเลขชิดขวา · ▲▼ ที่คอลัมน์ 1 เดือน · ไม่มีโลโก้ · อันดับล็อกเป็นแถวข้อความธรรมดา */
+   แถวเตี้ย · สลับสีพื้น · ตัวเลขชิดขวา · ▲▼ ที่คอลัมน์ 1 เดือน · โลโก้วงกลม 24px (A361.4) · อันดับล็อกเป็นแถวข้อความธรรมดา */
 .nx-tb{margin:40px auto 0;max-width:560px;text-align:left;background:#FFFEF8;border:1px solid rgba(61,50,40,.12);border-radius:14px;overflow:hidden;
   box-shadow:0 14px 36px rgba(58,21,32,.07)}
 .nx-tb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 14px 14px}
@@ -80,25 +80,31 @@
 .nx-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 .nx-tbl th,.nx-tbl td{height:48px;padding:0 6px;border-top:1px solid rgba(61,50,40,.09);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nx-tbl th{height:44px;background:#F3ECDD;font-size:13.5px;font-weight:500;color:#5A3D20;text-align:left}
-.nx-tbl th:first-child,.nx-tbl td:first-child{padding-left:14px}
+.nx-tbl th:first-child,.nx-tbl td:first-child{padding-left:12px}
 .nx-tbl th:last-child,.nx-tbl td:last-child{padding-right:14px}
-.nx-tbl col.c-r{width:44px}.nx-tbl col.c-n{width:60px}.nx-tbl col.c-m{width:72px}.nx-tbl col.c-l{width:70px}
+.nx-tbl col.c-r{width:34px}.nx-tbl col.c-n{width:60px}.nx-tbl col.c-m{width:80px}.nx-tbl col.c-l{width:68px}
 .nx-tbl tbody tr:nth-child(even){background:#FAF6ED}
 .nx-tbl .n{text-align:right}
-.nx-tbl td{font-size:15px;color:#2a1418}
+.nx-tbl td{font-size:14.5px;color:#2a1418}
 .nx-tbl td.r{font-size:13.5px;color:var(--ink-muted)}
 .nx-tbl td b{font-weight:600;letter-spacing:.2px}
+.nx-tbl .nm{display:flex;align-items:center;min-width:0}
+.nx-tbl .nm b{flex:none}
+.nx-tbl .nm small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nx-tbl .tl{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-right:7px;border-radius:50%;overflow:hidden;
+  background:#fff;border:1px solid rgba(61,50,40,.12);font-family:'Cinzel',serif;font-weight:700;font-size:11px;color:var(--maroon)}
+.nx-tbl .tl img{width:100%;height:100%;object-fit:contain}
 .nx-tbl td small{margin-left:6px;font-size:12.5px;color:var(--ink-muted)}
-@media(max-width:379px){.nx-tbl td small{display:none}}
+@media(max-width:479px){.nx-tbl td small{display:none}}
 .nx-tbl .up{color:#1E7B3E}.nx-tbl .dn{color:#B3261E}
-.nx-tbl .tri{display:inline-block;width:0;height:0;margin-right:5px;vertical-align:1px;border-left:6px solid transparent;border-right:6px solid transparent}
+.nx-tbl .tri{display:inline-block;width:0;height:0;margin-right:4px;vertical-align:1px;border-left:5.5px solid transparent;border-right:5.5px solid transparent}
 .nx-tbl .up .tri{border-bottom:10px solid #4CAF50}
 .nx-tbl .dn .tri{border-top:10px solid #D93025}
 .nx-tbl tr.lk td{color:#A79C8D}
 .nx-tbl tr.lk .lkn{display:inline-flex;align-items:center;gap:7px;font-size:14px}
 .nx-tbl tr.lk svg{width:14px;height:14px;flex:none;fill:none;stroke:#B8860B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nx-tb-ft{display:block;padding:14px;border-top:1px solid rgba(61,50,40,.09);font-size:14.5px;color:var(--maroon);text-decoration:underline;text-underline-offset:3px}
-@media(min-width:480px){.nx-tbl col.c-n{width:78px}.nx-tbl col.c-m{width:88px}.nx-tbl col.c-r{width:48px}.nx-tbl col.c-l{width:88px}}
+@media(min-width:480px){.nx-tbl col.c-n{width:78px}.nx-tbl col.c-m{width:88px}.nx-tbl col.c-r{width:44px}.nx-tbl col.c-l{width:84px}.nx-tbl td{font-size:15px}}
 .nx-fine{margin:22px auto 0;max-width:520px;font-size:12.5px;line-height:1.7;color:var(--ink-muted)}
 
 /* ③ จากผู้ร่วมก่อตั้ง (A361.2 · จูน "ให้นายแนะนำ ขอแบบไม่รก") — คำพูดเป็นพระเอก · ความโปร่งใสย่อเหลือบรรทัดเดียว */
@@ -353,11 +359,11 @@ body.nx-dr-open{overflow:hidden}
           <tr class="lk"><td class="r">3</td><td colspan="4"><span class="lkn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>เปิดให้สมาชิก</span></td></tr>
           <tr class="lk"><td class="r">4</td><td colspan="4"><span class="lkn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>เปิดให้สมาชิก</span></td></tr>
           <tr class="lk"><td class="r">5</td><td colspan="4"><span class="lkn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.4"/></svg>เปิดให้สมาชิก</span></td></tr>
-          <tr><td class="r">6</td><td title="Assurant"><b>AIZ</b><small>Assurant</small></td><td class="n up"><i class="tri"></i>15.2%</td><td class="n up">31.9%</td><td class="n up">45.0%</td></tr>
-          <tr><td class="r">7</td><td title="Biogen"><b>BIIB</b><small>Biogen</small></td><td class="n up"><i class="tri"></i>8.3%</td><td class="n up">34.8%</td><td class="n up">45.2%</td></tr>
-          <tr><td class="r">8</td><td title="Motorola Solutions"><b>MSI</b><small>Motorola Solutions</small></td><td class="n up"><i class="tri"></i>12.7%</td><td class="n up">35.1%</td><td class="n up">47.9%</td></tr>
-          <tr><td class="r">9</td><td title="Gilead Sciences"><b>GILD</b><small>Gilead Sciences</small></td><td class="n up"><i class="tri"></i>11.2%</td><td class="n up">31.7%</td><td class="n up">40.1%</td></tr>
-          <tr><td class="r">10</td><td title="Everest Group"><b>EG</b><small>Everest Group</small></td><td class="n up"><i class="tri"></i>12.7%</td><td class="n up">34.6%</td><td class="n up">38.8%</td></tr>
+          <tr><td class="r">6</td><td title="Assurant"><span class="nm"><span class="tl"><img src="logos/AIZ.png" alt="" width="24" height="24" loading="lazy" onerror="this.parentNode.textContent='A'"></span><b>AIZ</b><small>Assurant</small></span></td><td class="n up"><i class="tri"></i>15.2%</td><td class="n up">31.9%</td><td class="n up">45.0%</td></tr>
+          <tr><td class="r">7</td><td title="Biogen"><span class="nm"><span class="tl"><img src="logos/BIIB.png" alt="" width="24" height="24" loading="lazy" onerror="this.parentNode.textContent='B'"></span><b>BIIB</b><small>Biogen</small></span></td><td class="n up"><i class="tri"></i>8.3%</td><td class="n up">34.8%</td><td class="n up">45.2%</td></tr>
+          <tr><td class="r">8</td><td title="Motorola Solutions"><span class="nm"><span class="tl"><img src="logos/MSI.png" alt="" width="24" height="24" loading="lazy" onerror="this.parentNode.textContent='M'"></span><b>MSI</b><small>Motorola Solutions</small></span></td><td class="n up"><i class="tri"></i>12.7%</td><td class="n up">35.1%</td><td class="n up">47.9%</td></tr>
+          <tr><td class="r">9</td><td title="Gilead Sciences"><span class="nm"><span class="tl"><img src="logos/GILD.png" alt="" width="24" height="24" loading="lazy" onerror="this.parentNode.textContent='G'"></span><b>GILD</b><small>Gilead Sciences</small></span></td><td class="n up"><i class="tri"></i>11.2%</td><td class="n up">31.7%</td><td class="n up">40.1%</td></tr>
+          <tr><td class="r">10</td><td title="Everest Group"><span class="nm"><span class="tl" aria-hidden="true">E</span><b>EG</b><small>Everest Group</small></span></td><td class="n up"><i class="tri"></i>12.7%</td><td class="n up">34.6%</td><td class="n up">38.8%</td></tr>
         </tbody>
       </table>
       <a class="nx-tb-ft" href="https://app.jptrustlearning.com/new">ดูครบทุกอันดับ</a>
