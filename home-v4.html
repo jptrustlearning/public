@@ -368,6 +368,35 @@ body.nx-dr-open{overflow:hidden}
 .nx-fm .nx-qt{font-size:clamp(24px,6.6vw,32px)}
 .nx-fm .nx-open{margin-top:34px;padding-top:24px}
 body.nx-fm-open{overflow:hidden}
+
+/* ===== mood หน้าต่างผู้ก่อตั้ง (A362.5 · จูน "หน้าแรกอยากได้ mood แบบภาพที่ 2 เพราะ หน้าแรก สีเหลืองเยอะเกินไป")
+   ภาพที่ 2 = หน้าต่างสารจากผู้ร่วมก่อตั้ง: พื้นเลือดหมูไล่เฉียง · ตัวใหญ่ขาวบาง · ทองเป็นแค่ป้ายเล็ก เส้นบาง และประโยครองบางๆ
+   ลดทอง: hero พื้นเดียวกับหน้าต่าง · หัวข้อขาวล้วน (ไม่มีทองฟอยล์) · คำโปรยทองบางบรรทัดเดียว · ปุ่มหลักเลือดหมูขอบทองตัวขาว
+   ปุ่มรองเป็นลิงก์ทองขีดเส้นใต้ · ปุ่มสมัครบนหัวเว็บเลิกทองทึบ · เส้นแสงโค้งจางลง · ตัวเลขในแถบเป็นขาว
+   กล่อง 4 ช่อง (ซิกเนเจอร์) ไม่แตะ ยกเว้นเอาแสงเรืองทองรอบกล่องออก ===== */
+.nx-hero{background:var(--maroon-bg)}
+.nx-hero .nx-h1 em{background:none;-webkit-text-fill-color:currentColor;color:#FFFFFF;filter:none;font-weight:300;font-size:1em}
+.nx-hero .nx-rule{background:linear-gradient(90deg,#B8892A,#E8C766,#B8892A)}
+.nx-hero .nx-sub,.nx-hero .nx-sub b{color:#EBC872;font-weight:300}
+.nx-hero .nx-btn.gold{background:linear-gradient(160deg,#5c1f2c 0%,#45161f 100%);color:#FFFFFF;border:1px solid rgba(232,199,102,.55);
+  box-shadow:0 16px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.nx-hero .nx-btn.gold .nx-price{color:#EBC872}
+.nx-hero .nx-btn.gold:hover{filter:brightness(1.12)}
+.nx-hero .nx-btn.ghost{min-height:44px;border:0;border-radius:0;padding:0 2px;width:auto!important;color:#EBC872;
+  border-bottom:1px solid rgba(232,199,102,.55);background:none;font-weight:400}
+.nx-hero .nx-btn.ghost:hover{background:none;color:#F6DA8C}
+.nx-hero .nx-acts.pair{align-items:center;gap:22px}
+@media(min-width:600px){.nx-hero .nx-acts.pair{align-items:center}}
+.nx-arc{opacity:.38}
+.nx-quad .quad-square{box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(212,175,55,.45)}
+/* หัวเว็บ: ปุ่มสมัครโปร่งขอบทอง (บนพื้นเข้ม) → เลือดหมูทึบ (เมื่อหัวเว็บเป็นครีม) */
+.nav-signup{background:rgba(255,255,255,.05);color:#FFFFFF;border:1px solid rgba(232,199,102,.6);box-shadow:none}
+.nav-signup:hover{background:rgba(255,255,255,.1);box-shadow:none}
+.nav.solid .nav-signup{background:linear-gradient(135deg,#7E3540,#5E1F28);color:#FFF6E4;border-color:transparent;box-shadow:0 6px 16px rgba(94,31,40,.25)}
+/* แถบตัวเลข: ตัวเลขขาว · ไอคอนทองบางคงไว้ */
+.nx-st b{background:none;-webkit-text-fill-color:currentColor;color:#FFFFFF;font-family:var(--f-body);font-weight:300;font-size:26px}
+.nx-st b small{-webkit-text-fill-color:rgba(255,255,255,.7)}
+.nx-strip{background:linear-gradient(180deg,#1a0a0e,#12060a)}
 </style>
 </head>
 <body>
