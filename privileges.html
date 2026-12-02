@@ -400,6 +400,24 @@ body.nx-fm-open{overflow:hidden}
 .nx-st b small{-webkit-text-fill-color:rgba(255,255,255,.7)}
 .nx-strip{background:linear-gradient(180deg,#1a0a0e,#12060a)}
 
+/* ===== มิติแบบหน้าต่างผู้ก่อตั้ง (A362.10 · จูน 1 ธ.ค. 2026 23:36 "หน้านี้ดูมันไม่พรีเมี่ยมเลยครับ ดูมันเชยๆ
+   ผมอยากให้ดูมีมิติแบบภาพที่ 2 ดึงเนื้อหาและกล่องออกมา ส่วน bg จะเบลอๆแบบภาพที่2" · ภาพที่ 2 = หน้าต่างสารจากผู้ร่วมก่อตั้งที่ลอยบนหน้าเบลอ)
+   พื้นหลัง = รูปห้องทำงานของหน้าสิทธิพิเศษ เบลอจัด (img/home-hero-blur.jpg 420px · 10 KB) + ฟิล์มเลือดหมู ไล่เข้มลงไปต่อแถบตัวเลข
+   เนื้อหา + กล่อง 4 ช่อง อยู่บนแผ่นลอยแบบหน้าต่างผู้ก่อตั้ง: พื้นเลือดหมูโปร่งเล็กน้อย · ขอบทองบาง · มุมโค้ง · เงาลึก 2 ชั้น · กล่อง 4 ช่องเงาลึกขึ้น ===== */
+.nx-hero{position:relative;isolation:isolate;background:#14070c;padding-bottom:clamp(44px,9vw,96px)}
+.nx-hero-bg{position:absolute;inset:-30px;z-index:-1;background:#2d1018 url(img/home-hero-blur.jpg) center 32%/cover no-repeat}
+.nx-hero-bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(85% 60% at 50% 40%,rgba(20,7,11,.06) 0%,rgba(20,7,11,.42) 100%),
+  linear-gradient(180deg,rgba(26,10,14,.34) 0%,rgba(26,10,14,.12) 36%,rgba(26,10,14,.46) 78%,#1a0a0e 100%)}
+.nx-hero .nx-hero-grid{position:relative;width:calc(100% - 32px);max-width:1180px;margin:0 auto;
+  padding:clamp(34px,8vw,64px) clamp(18px,5vw,64px) clamp(36px,8vw,64px);border-radius:20px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(40,14,21,.88) 0%,rgba(58,21,32,.82) 50%,rgba(26,10,14,.92) 100%);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+  border:1px solid rgba(212,175,55,.38);
+  box-shadow:0 44px 110px rgba(0,0,0,.62),0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)}
+.nx-hero .nx-quad .quad-square{box-shadow:0 36px 72px rgba(0,0,0,.58),0 12px 24px rgba(0,0,0,.36),0 0 0 1px rgba(212,175,55,.5)}
+.nx-arc{opacity:.28}
+
 /* ===== เมนู 3 ขีด: รวมหมวดไว้ใต้ "การลงทุน ›" แบบ UOB (A362.6 · จูน "ให้เรารวมหมวดไว้ที่หัวข้อการลงทุน แบบภาพตัวอย่าง")
    ชั้นบน 5 หัวข้อ: การลงทุน › · แพ็กเกจสมาชิก · ทำไมต้อง JP Trust · สารจากผู้ร่วมก่อตั้ง · ติดต่อเรา
    กด "การลงทุน ›" → หน้าย่อยเลื่อนเข้าจากขวา (สแกน · ห้องสมุด · Dashboard · Tool & Kit · ปันผล) + ปุ่ม ‹ ย้อนกลับ ===== */
@@ -559,13 +577,16 @@ body{font-family:'IBM Plex Sans Thai','Anuphan',sans-serif}
     <span class="pv-rule" aria-hidden="true"></span>
     <!-- A362.9 (จูน 1 ธ.ค. 2026 23:18 "ให้อัพภาพแรกลงในช่อง coming soon และเขียนใต้ภาพว่า Momentum Lab ทดสอบกลยุทธ์โมเมตัม พร้อมนำลิ้งค์ไปยังหน้า ภาพที่3")
          ภาพที่ 3 = ช่วง "สมาชิก ฿150 ต่อเดือน ได้อะไรบ้าง" ในหน้ากล่อง 4 ช่อง → /home#member · การ์ด Coming soon เดิม (.pv-soon) เก็บ CSS ไว้ -->
-    <a class="pv-card" href="/home#member">
+    <!-- A363.1 (จูน 2 ธ.ค. 2026 10:08 "สวยมาก เอาขึ้นเลย"): การ์ดกดแล้วเปิดสไลด์สิทธิพิเศษสมาชิกแบบ UOB /member-privileges แทน /home#member
+         (สไลด์หน้า 4 มีลิงก์ "เทียบฟรีกับสมาชิก" → /home#member) · ย้อน: href กลับเป็น /home#member -->
+    <a class="pv-card" href="/member-privileges">
       <!-- A362.9.1 (23:21 "อัพภาพให้มีขนาดเท่า slot เลยนะครับ มันจะเหมือนภาพที่2" + ภาพการ์ดสิทธิประโยชน์ของ uob.co.th): ภาพครอปแนวนอนเท่าช่อง Coming soon เดิม (12:5) · ข้อความกลางใต้ภาพ -->
       <span class="pv-card-img"><img src="img/privileges-momentum-lab-wide.jpg" srcset="img/privileges-momentum-lab-wide-800.jpg 800w, img/privileges-momentum-lab-wide.jpg 1086w"
-           sizes="(min-width:600px) 520px, calc(100vw - 40px)" width="1086" height="452" alt="Momentum Lab — ทดสอบกลยุทธ์โมเมนตัม" loading="lazy" decoding="async"></span>
+           sizes="(min-width:600px) 520px, calc(100vw - 40px)" width="1086" height="452" alt="Member Privileges — สิทธิพิเศษสมาชิก" loading="lazy" decoding="async"></span>
       <span class="pv-card-tx">
-        <b>Momentum Lab</b>
-        <span>ทดสอบกลยุทธ์โมเมนตัม</span>
+        <!-- A363.1 (จูน 2 ธ.ค. 2026 10:11 "เปลี่ยนชื่อ Momentum Lab เป็น Member Privileges สิทธิพิเศษสมาชิก") -->
+        <b>Member Privileges</b>
+        <span>สิทธิพิเศษสมาชิก</span>
       </span>
     </a>
   </div>
